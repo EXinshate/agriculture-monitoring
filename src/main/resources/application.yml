@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/agriculture_monitoring
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: qwer1234  # 替换为你的实际密码（可能为空，但建议设密码）
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate  # 或 update（谨慎使用），不要用 create-drop，否则会删表！
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  # 可选：如果你仍想保留 H2 控制台用于调试其他场景，可保留；否则建议删除
+  h2:
+    console:
+      enabled: false  # 生产或连 PostgreSQL 时建议关闭
+
+logging:
+  level:
+    com.agriculture: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE  # 查看绑定参数
